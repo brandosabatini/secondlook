@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecondLook: a calm second opinion on suspicious messages</title>
+  <meta name="description" content="Paste a suspicious text, chat message or email. SecondLook explains the warning signs in plain English, X-rays every link and the sender, and tells you the safe next step. Works offline; nothing leaves your device." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="module" src="src/ui/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to the result</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SecondLook home">
+      <img src="assets/logo.svg" alt="" width="40" height="40" />
+      <div>
+        <h1>SecondLook</h1>
+        <p>A calm second opinion on suspicious messages.</p>
+      </div>
+    </a>
+    <span class="spacer"></span>
+    <span class="pill" title="SecondLook has no server. It never opens links and never saves your message.">🔒 Offline. Nothing leaves your device.</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false">🌙 Dark</button>
+  </header>
+
+  <main class="layout" id="main">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title">The message</h2>
+        <div class="toolbar">
+          <label class="field" for="sample">Example
+            <select id="sample"></select>
+          </label>
+          <label class="btn" for="file-input" tabindex="0" role="button" id="upload-btn">⬆ Open .eml or .txt</label>
+          <input id="file-input" type="file" accept=".eml,.txt,.msg,message/rfc822,text/plain" class="sr-only" tabindex="-1" />
+          <button class="btn" id="clear-btn" type="button">Clear</button>
+        </div>
+      </div>
+      <p class="sample-desc" id="sample-desc"></p>
+      <label class="sr-only" for="msg">Message to check</label>
+      <textarea id="msg" spellcheck="false" aria-describedby="msg-hint status" placeholder="Paste a text message, chat message or email here.&#10;&#10;Tip: for an email, paste the full original (in most mail apps: ⋮ → Show original / View source) so SecondLook can also check who really sent it."></textarea>
+      <p class="hint" id="msg-hint">You can also drop an .eml file here. Checks run as you type.</p>
+      <div class="status" id="status" role="status"></div>
+      <div class="promise">
+        <h3>What SecondLook will never do</h3>
+        <ul>
+          <li>Open, visit or preview a link from your message</li>
+          <li>Upload, store or remember your message (close the tab and it is gone)</li>
+          <li>Tell you a message is "safe". It can only show warning signs, or their absence.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="verdict-title" tabindex="-1">
+      <div class="verdict" id="verdict" data-level="low">
+        <div class="verdict-icon" id="verdict-icon" aria-hidden="true">✓</div>
+        <div class="verdict-body">
+          <h2 id="verdict-title">Paste a message to begin</h2>
+          <p id="verdict-summary" class="verdict-summary"></p>
+          <p id="verdict-playbook" class="verdict-playbook" hidden></p>
+          <p id="verdict-counts" class="verdict-counts"></p>
+        </div>
+      </div>
+      <p class="uncertainty" id="uncertainty"></p>
+
+      <div class="tabs" role="tablist" aria-label="Result details">
+        <button role="tab" id="tab-why" aria-controls="panel-why" aria-selected="true" type="button">Why <span class="count" id="count-why"></span></button>
+        <button role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1" type="button">Links <span class="count" id="count-links"></span></button>
+        <button role="tab" id="tab-todo" aria-controls="panel-todo" aria-selected="false" tabindex="-1" type="button">What to do</button>
+        <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" type="button">Report</button>
+      </div>
+
+      <div role="tabpanel" id="panel-why" aria-labelledby="tab-why" tabindex="0"></div>
+      <div role="tabpanel" id="panel-links" aria-labelledby="tab-links" tabindex="0" hidden></div>
+      <div role="tabpanel" id="panel-todo" aria-labelledby="tab-todo" tabindex="0" hidden></div>
+      <div role="tabpanel" id="panel-report" aria-labelledby="tab-report" tabindex="0" hidden>
+        <p class="muted">A plain-text summary to forward to your IT team, your bank or someone you trust. Links are "defanged" (<code>hxxps://example[.]com</code>) so nobody opens them by accident.</p>
+        <div class="report-tools">
+          <label class="check"><input type="checkbox" id="redact" checked /> Mask personal details (email addresses, phone, card and IBAN numbers)</label>
+          <span class="spacer"></span>
+          <button class="btn" id="copy-report" type="button">Copy report</button>
+          <button class="btn" id="download-report" type="button">Download .txt</button>
+        </div>
+        <label class="sr-only" for="report">Report text</label>
+        <textarea id="report" readonly spellcheck="false"></textarea>
+        <p class="status" id="report-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <footer class="footer">
+    <p>SecondLook is a learning and decision aid, not a guarantee. It cannot see where a link really leads, who is really behind a phone number, or whether a real account was hacked. When money or access is at stake, verify through a channel you already trust.</p>
+    <p>Open source (MIT). All examples are synthetic. Built for SafeSpace Hacks 2026.</p>
+  </footer>
+</body>
+</html>

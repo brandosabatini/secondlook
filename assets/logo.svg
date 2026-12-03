@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SecondLook logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f7bf6"/>
+      <stop offset="1" stop-color="#7c5cf0"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 5h34a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H27l-11 9v-9h-4a8 8 0 0 1-8-8V13a8 8 0 0 1 8-8z" fill="url(#g)"/>
+  <path d="M14 16h22M14 23h16M14 30h12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+  <circle cx="43" cy="40" r="11" fill="#fff" stroke="#1d2a4d" stroke-width="4"/>
+  <path d="M38.5 40.2l3.2 3.2 6-6.4" fill="none" stroke="#12a17f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 48.5l7 7" stroke="#1d2a4d" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

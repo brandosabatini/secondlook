@@ -1,0 +1,27 @@
+Return-Path: <bounce-7781@mailer-7781.xyz>
+Authentication-Results: mx.example.net; spf=fail smtp.mailfrom=mailer-7781.xyz; dkim=none; dmarc=fail header.from=paypa1-security.com
+From: "PayPal Service" <service@paypa1-security.com>
+Reply-To: <case-review-4471@proton.me>
+To: <you@example.com>
+Subject: =?UTF-8?B?WW91ciBhY2NvdW50IGhhcyBiZWVuIGxpbWl0ZWQg4pqg?=
+Date: Tue, 17 Nov 2026 07:42:10 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="sl-boundary-01"
+
+--sl-boundary-01
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Dear customer,</p>
+<p>We noticed unusual activity and your account has been suspended. To restore=
+ access, please verify your account within 24 hours, otherwise it will be per=
+manently closed.</p>
+<p><a href=3D"http://xn--pypal-4ve.com/signin?case=3D8F2A">https://www.paypal.com/signin</a></p>
+<p>Thank you,<br>PayPal Security Team</p></body></html>
+--sl-boundary-01
+Content-Type: text/html; name="PayPal_Secure_Form.html"
+Content-Disposition: attachment; filename="PayPal_Secure_Form.html"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+U2FtcGxlIGF0dGFjaG1lbnQgKGluZXJ0KTwvYm9keT48L2h0bWw+
+--sl-boundary-01--

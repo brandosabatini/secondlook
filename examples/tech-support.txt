@@ -1,0 +1,4 @@
+MICROSOFT SECURITY ALERT
+Your computer has been blocked because of a virus infection (error #0x268D3). Do not restart your PC.
+Call Microsoft Support immediately on +1 (844) 555-0199 so a certified technician can remove the threat with AnyDesk.
+If you close this page, your files will be permanently deleted.
