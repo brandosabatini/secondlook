@@ -38,6 +38,12 @@ javascript, html5, css3, node.js, esbuild, playwright, axe-core, github-actions,
 
 ## About the project (paste into "Project Story")
 
+## Try it in 30 seconds
+
+1. Open https://github.com/brandosabatini/secondlook/blob/main/dist/secondlook.html and click **Download raw file**.
+2. Double-click the downloaded file. It runs offline in any modern browser, with nothing to install.
+3. Pick an example from the **Example** menu (7 suspicious, 4 genuine, all synthetic), or paste your own message.
+
 ## Inspiration
 
 My university dissertation was on *The Next Generation of Cyber Threats: AI in Social Engineering Attacks*. Its uncomfortable conclusion was that the advice most people were taught ("look for spelling mistakes") stopped working the day AI tools started writing scam messages. What does **not** go away is the *pressure*: a deadline, a threat, a request for a code, money to a "new" account, a reason not to call. A scam cannot drop those without stopping working.
